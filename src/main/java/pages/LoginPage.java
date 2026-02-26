@@ -1,5 +1,6 @@
 package pages;
 
+import org.helpers.Wait;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.CacheLookup;
@@ -45,6 +46,7 @@ public class LoginPage extends BasePage {
      * @return Текущая страница
      */
     public LoginPage inputUsername(String username) {
+        Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);
         return this;
     }
@@ -55,6 +57,7 @@ public class LoginPage extends BasePage {
      * @return Текущая страница
      */
     public LoginPage inputPassword(String password) {
+        Wait.waitUntilVisible(driver, passwordInput);
         passwordInput.sendKeys(password);
         return this;
     }
@@ -64,6 +67,7 @@ public class LoginPage extends BasePage {
      * @return Страница каталога
      */
     public InventoryPage submitLogin() {
+        Wait.waitUntilVisible(driver, loginButton);
         loginButton.click();
         return new InventoryPage(driver);
     }
@@ -75,6 +79,7 @@ public class LoginPage extends BasePage {
      * @return Страница каталога
      */
     public InventoryPage performLogin(String username, String password) {
+        Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);
         passwordInput.sendKeys(password);
         loginButton.click();

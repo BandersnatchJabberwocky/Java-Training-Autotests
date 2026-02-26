@@ -31,12 +31,9 @@ public class BaseUITest {
     public final void init(final ITestContext context) {
         FirefoxOptions ffOptions = new FirefoxOptions();
         driver = new FirefoxDriver(ffOptions);
-        int wait = 5;
         driver.manage().window().maximize();
         driver.manage().timeouts()
-                .pageLoadTimeout(Duration.ofSeconds(wait));
-        driver.manage().timeouts()
-                .implicitlyWait(Duration.ofSeconds(wait));
+                .pageLoadTimeout(Duration.ofSeconds(10));
         context.setAttribute("driver", driver);
     }
 
