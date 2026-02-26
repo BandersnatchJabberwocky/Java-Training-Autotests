@@ -10,7 +10,7 @@ import pages.LoginPage;
 /**
  * Класс тестов для saucedemo.com
  */
-public class SaucedemoTests extends BaseUITest {
+public class SaucedemoUITests extends BaseUITest {
     /**
      * Страница входа
      */

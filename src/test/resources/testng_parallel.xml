@@ -2,7 +2,7 @@
 <suite name="suite" parallel="methods" thread-count="2">
     <test name="test suite">
         <classes>
-            <class name="SaucedemoTests"/>
+            <class name="SaucedemoUITests"/>
         </classes>
     </test>
 </suite>

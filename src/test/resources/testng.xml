@@ -2,7 +2,8 @@
 <suite name="suite">
     <test name="test suite">
         <classes>
-            <class name="SaucedemoTests"/>
+            <class name="SaucedemoUITests"/>
+            <class name="YandexAPIAuthTests"/>
         </classes>
     </test>
 </suite>
