@@ -7,14 +7,17 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+/**
+ * Класс явных ожиданий.
+ */
 public class Wait {
     /**
-     * Ожидание видимости веб-элемента (10 секунд).
+     * Ожидание видимости веб-элемента (3 секунды).
      * @param driver текущий веб-драйвер
      * @param element веб-элемент
      */
     public static void waitUntilVisible(WebDriver driver, WebElement element) {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOf(element));
     }
 }

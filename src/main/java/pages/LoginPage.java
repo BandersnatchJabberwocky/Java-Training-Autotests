@@ -3,7 +3,6 @@ package pages;
 import org.helpers.Wait;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.FindBy;
 
 /**
@@ -12,23 +11,20 @@ import org.openqa.selenium.support.FindBy;
 public class LoginPage extends BasePage {
 
     /**
-     * Поле ввода имени пользователя (xpath, точное соответствие, кэшированный)
+     * Поле ввода имени пользователя (xpath, точное соответствие)
      */
-    @CacheLookup
     @FindBy(xpath = "//*[@id='user-name']")
     WebElement usernameInput;
 
     /**
-     * Поле ввода пароля (xpath, частичное совпадение, кэшированный)
+     * Поле ввода пароля (xpath, частичное совпадение)
      */
-    @CacheLookup
     @FindBy(xpath = "//*[contains(@type, 'password')]")
     WebElement passwordInput;
 
     /**
-     * Кнопка входа (css, частичное совпадение, кэшированный)
+     * Кнопка входа (css, частичное совпадение)
      */
-    @CacheLookup
     @FindBy(css = "[type~='submit']")
     WebElement loginButton;
 
