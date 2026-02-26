@@ -33,7 +33,7 @@ public class SaucedemoTests extends BaseUITest {
      */
     @BeforeMethod
     public final void setup() {
-        driver.get(PropertyProvider.getInstance().getProperty("base.ui.url"));
+        driver.get(PropertyProvider.getEnvLocalInstance().getProperty("base.ui.url"));
         loginPage = new LoginPage(driver);
     }
 
@@ -42,15 +42,15 @@ public class SaucedemoTests extends BaseUITest {
         InventoryPage inventoryPage = loginPage.inputUsername(username)
                 .inputPassword("secret_sauce")
                 .submitLogin();
-        // Декларативная часть
+
         Assert.assertEquals(inventoryPage.getLogoutText(), "Logout", "Аутентификация пошла не по плану");
     }
 
     @Test(description = "Тест аутентификации (декларативный, использует секреты)", priority = 1)
     public void AuthDecTest() {
-        PropertyProvider secretsProvider = new PropertyProvider("secrets.properties");
-        InventoryPage inventoryPage = loginPage.performLogin(secretsProvider.getProperty("sauce.username"),
-                        secretsProvider.getProperty("sauce.password"));
+        InventoryPage inventoryPage = loginPage.performLogin(
+                PropertyProvider.getSecretsInstance().getProperty("sauce.username"),
+                PropertyProvider.getSecretsInstance().getProperty("sauce.password"));
 
         Assert.assertEquals(inventoryPage.getLogoutText(), "Logout", "Аутентификация пошла не по плану");
     }

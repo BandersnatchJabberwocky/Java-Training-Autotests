@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.helpers.Wait;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -41,6 +42,7 @@ public class LoginPage extends BasePage {
      * @param username Строка с именем пользователя
      * @return Текущая страница
      */
+    @Step("Input username in form in form (imperative)")
     public LoginPage inputUsername(String username) {
         Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);
@@ -52,6 +54,7 @@ public class LoginPage extends BasePage {
      * @param password Строка с паролем
      * @return Текущая страница
      */
+    @Step("Input password in form (imperative)")
     public LoginPage inputPassword(String password) {
         Wait.waitUntilVisible(driver, passwordInput);
         passwordInput.sendKeys(password);
@@ -62,6 +65,7 @@ public class LoginPage extends BasePage {
      * Нажать кнопку входа (императивный).
      * @return Страница каталога
      */
+    @Step("Submit login button (imperative)")
     public InventoryPage submitLogin() {
         Wait.waitUntilVisible(driver, loginButton);
         loginButton.click();
@@ -74,6 +78,7 @@ public class LoginPage extends BasePage {
      * @param password Пароль
      * @return Страница каталога
      */
+    @Step("Perform login (declarative)")
     public InventoryPage performLogin(String username, String password) {
         Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);

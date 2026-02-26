@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.helpers.Wait;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -37,6 +38,7 @@ public class InventoryPage extends BasePage {
      * Получить текст ссылки для выхода из аккаунта
      * @return текст ссылки
      */
+    @Step("Get logout text (declarative)")
     public String getLogoutText() {
         Wait.waitUntilVisible(driver, burgerMenuButton);
         burgerMenuButton.click();

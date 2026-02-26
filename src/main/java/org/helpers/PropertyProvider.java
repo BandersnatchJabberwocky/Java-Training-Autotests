@@ -17,6 +17,11 @@ public class PropertyProvider {
     private static PropertyProvider envLocalInstance;
 
     /**
+     * Экземпляр класса secrets.properties.
+     */
+    private static PropertyProvider secretsInstance;
+
+    /**
      * Класс для загрузки .properties-файла.
      */
     private final Properties properties = new Properties();
@@ -25,23 +30,22 @@ public class PropertyProvider {
      * Создать новый экземпляр класса для env_local.properties, если он ещё не создан.
      * @return Текущий экземпляр класса
      */
-    public static PropertyProvider getInstance() {
+    public static PropertyProvider getEnvLocalInstance() {
         if (envLocalInstance == null) {
-            envLocalInstance = new PropertyProvider();
+            envLocalInstance = new PropertyProvider("env_local.properties");
         }
         return envLocalInstance;
     }
 
     /**
-     * Загрузка .properties-файла по умолчанию (env_local.properties).
+     * Создать новый экземпляр класса для env_local.properties, если он ещё не создан.
+     * @return Текущий экземпляр класса
      */
-    private PropertyProvider() {
-        try (InputStream input = getClass().getClassLoader()
-                .getResourceAsStream("env_local.properties")) {
-            properties.load(input);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to load properties file", e);
+    public static PropertyProvider getSecretsInstance() {
+        if (secretsInstance == null) {
+            secretsInstance = new PropertyProvider("secrets.properties");
         }
+        return secretsInstance;
     }
 
     /**
