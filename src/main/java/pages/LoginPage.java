@@ -12,7 +12,7 @@ import org.openqa.selenium.support.FindBy;
 public class LoginPage extends BasePage {
 
     /**
-     * Поле ввода имени пользователя (xpath, точное соответствие)
+     * Поле ввода имени пользователя (xpath, точное совпадение)
      */
     @FindBy(xpath = "//*[@id='user-name']")
     WebElement usernameInput;
@@ -28,6 +28,12 @@ public class LoginPage extends BasePage {
      */
     @FindBy(css = "[type~='submit']")
     WebElement loginButton;
+
+    /**
+     * Контейнер сообщения об ошибке (css, точное совпадение)
+     */
+    @FindBy(css = "[data-test='error']")
+    WebElement errorMessageContainer;
 
     /**
      * Вызов конструктора базовой страницы.
@@ -85,5 +91,15 @@ public class LoginPage extends BasePage {
         passwordInput.sendKeys(password);
         loginButton.click();
         return new InventoryPage(driver);
+    }
+
+    /**
+     * Получить сообщение об ошибке
+     * @return Сообщение об ошибке
+     */
+    @Step("Get error message")
+    public String getErrorMessage() {
+        Wait.waitUntilVisible(driver, errorMessageContainer);
+        return errorMessageContainer.getText();
     }
 }
