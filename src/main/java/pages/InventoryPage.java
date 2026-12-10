@@ -36,9 +36,9 @@ public class InventoryPage extends BasePage {
 
     /**
      * Получить текст ссылки для выхода из аккаунта
-     * @return текст ссылки
+     * @return Текст ссылки
      */
-    @Step("Get logout text (declarative)")
+    @Step("Get logout text")
     public String getLogoutText() {
         Wait.waitUntilVisible(driver, burgerMenuButton);
         burgerMenuButton.click();
