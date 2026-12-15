@@ -28,7 +28,7 @@ public class SaucedemoUITests extends BaseUITest {
     }
 
     @ParameterizedTest()
-    @DisplayName("Императивный тест аутентификации (использует data provider)")
+    @DisplayName("Императивный тест аутентификации (использует @ParameterizedTest с @ValueSource)")
     @ValueSource(strings = {
             "standard_user",
             "problem_user",
