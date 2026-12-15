@@ -1,9 +1,11 @@
 import org.helpers.PropertyProvider;
-import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.DataProvider;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import pages.InventoryPage;
 import pages.LoginPage;
 
@@ -16,70 +18,69 @@ public class SaucedemoUITests extends BaseUITest {
      */
     LoginPage loginPage;
 
-    @DataProvider(name = "Usernames")
-    public Object[] dpMethod() {
-        return new Object[] {
-                "standard_user",
-                "problem_user",
-                "performance_glitch_user",
-                "error_user",
-                "visual_user"
-        };
-    }
-
     /**
-     * Инициализировать страницу входа перед тестовыми методами (@BeroreMethod выполняется перед каждым отдельным тестовым методом)
+     * Инициализировать страницу входа перед тестовыми методами (@BeroreEach выполняется перед каждым отдельным тестовым методом)
      */
-    @BeforeMethod
+    @BeforeEach
     public final void setup() {
         driver.get(PropertyProvider.getEnvLocalInstance().getProperty("base.ui.url"));
         loginPage = new LoginPage(driver);
     }
 
-    @Test(description = "Императивный тест аутентификации (использует data provider)", dataProvider = "Usernames")
+    @ParameterizedTest()
+    @DisplayName("Императивный тест аутентификации (использует data provider)")
+    @ValueSource(strings = {
+            "standard_user",
+            "problem_user",
+            "performance_glitch_user",
+            "error_user",
+            "visual_user"
+    })
     public void ImperativeAuthTest(String username) {
         InventoryPage inventoryPage = loginPage
                 .inputUsername(username)
                 .inputPassword("secret_sauce")
                 .submitLogin(); // Императивный тест, т.е. описывает КАК совершить действие
 
-        Assert.assertEquals(
-                inventoryPage.getLogoutText(),
+        Assertions.assertEquals(
                 "Logout",
+                inventoryPage.getLogoutText(),
                 "Аутентификация не прошла");
     }
 
-    @Test(description = "Декларативный тест аутентификации (использует секреты)", priority = 1)
+    @Test
+    @DisplayName("Декларативный тест аутентификации (использует секреты)")
     public void DeclarativeAuthTest() {
         InventoryPage inventoryPage = loginPage.performLogin(   // Декларативный тест, т.е. описывает ЧТО надо сделать
                 PropertyProvider.getSecretsInstance().getProperty("sauce.username"),
                 PropertyProvider.getSecretsInstance().getProperty("sauce.password")
         );
 
-        Assert.assertEquals(
-                inventoryPage.getLogoutText(),
+        Assertions.assertEquals(
                 "Logout",
+                inventoryPage.getLogoutText(),
                 "Аутентификация не прошла");
     }
 
-    @Test(description = "Негативный тест аутентификации (декларативный)")
+    @Test
+    @DisplayName("Негативный тест аутентификации (декларативный)")
     public void NegativeAuthTest() {
         loginPage.performLogin(
                 "locked_out_user",
                 "secret_sauce"
         );
 
-        Assert.assertEquals(
-                loginPage.getErrorMessage(),
+        Assertions.assertEquals(
                 "Epic sadface: Sorry, this user has been locked out.",
+                loginPage.getErrorMessage(),
                 "Заблокированный пользователь прошёл аутентификацию");
         // Негативный тест, т.е. проверяет некорректный сценарий (аутентификация заблокированного пользователя является негативным сценарием с точки зрения бизнес-правил)
     }
 
     /**
-     * Очистить все куки после тестового метода (@AfterMethod выполняется после каждого отдельного тестового метода)
+     * Очистить все куки после тестового метода (@AfterEach выполняется после каждого отдельного тестового метода)
      */
-    @AfterMethod
+    @AfterEach
     public final void clearCookies() {
         driver.manage().deleteAllCookies();
     }

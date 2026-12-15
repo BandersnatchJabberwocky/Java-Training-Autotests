@@ -15,11 +15,11 @@
       </properties>
 
       <dependencies>
-          <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
+          <!-- Source: https://mvnrepository.com/artifact/junit/junit -->
           <dependency>
-              <groupId>org.testng</groupId>
-              <artifactId>testng</artifactId>
-              <version>7.10.2</version>
+              <groupId>org.junit.jupiter</groupId>
+              <artifactId>junit-jupiter</artifactId>
+              <version>5.11.4</version>
               <scope>test</scope>
           </dependency>
 
@@ -37,11 +37,11 @@
               <version>4.40.0</version>
           </dependency>
 
-          <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-testng -->
+          <!-- Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-jupiter -->
           <dependency>
               <groupId>io.qameta.allure</groupId>
-              <artifactId>allure-testng</artifactId>
-              <version>2.30.0</version>
+              <artifactId>allure-jupiter</artifactId>
+              <version>2.35.4</version>
           </dependency>
 
           <!-- Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->

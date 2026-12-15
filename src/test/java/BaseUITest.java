@@ -1,9 +1,8 @@
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-import org.testng.ITestContext;
-import org.testng.annotations.AfterTest;
-import org.testng.annotations.BeforeClass;
 
 import java.time.Duration;
 
@@ -12,7 +11,7 @@ import java.time.Duration;
 это нужно для указания общих для всех классов типовых действий с помощью аннотаций @Before* @After*
 Для каждого уровня: группа, сьют, тест, класс, метод существуют аннотации @Before* @After*
 
-@Before* @After* методы не должны быть с private доступом для их работы
+@Before* @After* методы не должны быть с private доступом для их работы (В junit необязательно)
  */
 /**
  * Базовый класс для UI тестов.
@@ -21,25 +20,25 @@ public class BaseUITest {
     /**
      * Веб-драйвер.
      */
-    WebDriver driver;
+    static WebDriver driver;
 
     /**
      * Инициализация перед тестовым классом.
-     * @param context Контекст теста
      */
-    @BeforeClass
-    public final void init(final ITestContext context) {
+    @BeforeAll  // В junit нет прямого эквивалента @Before/AfterTest
+    public static void init() {    // В junit нет интерфейса ITestContext
         FirefoxOptions ffOptions = new FirefoxOptions();
         driver = new FirefoxDriver(ffOptions);
         driver.manage().window().maximize();
         driver.manage().timeouts()
                 .pageLoadTimeout(Duration.ofSeconds(10));
-        context.setAttribute("driver", driver);
     }
 
     /**
      * Выйти из драйвера после теста.
      */
-    @AfterTest
-    public void tearDown() { driver.quit();}
+    @AfterAll   // @Before/AfterTest выполняется до/после выполнения тестового класса
+    public static void tearDown() {     // Метод помеченный @Before/AfterTest должен быть статическим
+        driver.quit();
+    }
 }
