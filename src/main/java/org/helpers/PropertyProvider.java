@@ -10,7 +10,6 @@ import java.util.Properties;
  */
 @Getter
 public class PropertyProvider {
-
     /**
      * Экземпляр класса env_local.properties.
      */
@@ -27,29 +26,8 @@ public class PropertyProvider {
     private final Properties properties = new Properties();
 
     /**
-     * Создать новый экземпляр класса для env_local.properties, если он ещё не создан.
-     * @return Текущий экземпляр класса
-     */
-    public static PropertyProvider getEnvLocalInstance() {
-        if (envLocalInstance == null) {
-            envLocalInstance = new PropertyProvider("env_local.properties");
-        }
-        return envLocalInstance;
-    }
-
-    /**
-     * Создать новый экземпляр класса для env_local.properties, если он ещё не создан.
-     * @return Текущий экземпляр класса
-     */
-    public static PropertyProvider getSecretsInstance() {
-        if (secretsInstance == null) {
-            secretsInstance = new PropertyProvider("secrets.properties");
-        }
-        return secretsInstance;
-    }
-
-    /**
      * Загрузка .properties-файла.
+     *
      * @param propertiesFileName имя .properties-файла в папке resources
      */
     public PropertyProvider(final String propertiesFileName) {
@@ -62,9 +40,38 @@ public class PropertyProvider {
     }
 
     /**
+     * Создать новый экземпляр класса для env_local.properties,
+     * если он ещё не создан.
+     *
+     * @return Текущий экземпляр класса
+     */
+    public static PropertyProvider getEnvLocalInstance() {
+        if (envLocalInstance == null) {
+            envLocalInstance = new PropertyProvider("env_local.properties");
+        }
+        return envLocalInstance;
+    }
+
+    /**
+     * Создать новый экземпляр класса для env_local.properties,
+     * если он ещё не создан.
+     *
+     * @return Текущий экземпляр класса
+     */
+    public static PropertyProvider getSecretsInstance() {
+        if (secretsInstance == null) {
+            secretsInstance = new PropertyProvider("secrets.properties");
+        }
+        return secretsInstance;
+    }
+
+    /**
      * Загрузить параметр из .properties-файла.
+     *
      * @param key ключ, для нахождения параметра
      * @return параметр, найденный по ключу
      */
-    public String getProperty(String key) { return  properties.getProperty(key); }
+    public String getProperty(final String key) {
+        return properties.getProperty(key);
+    }
 }

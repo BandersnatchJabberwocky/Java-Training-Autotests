@@ -4,7 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 
 /**
- * Базовый класс для тестов
+ * Базовый класс для тестов.
  */
 public class BasePage {
     /**
@@ -13,7 +13,7 @@ public class BasePage {
     protected final WebDriver driver;
 
     /**
-     * Инициализация элементов с помощью PageFactory
+     * Инициализация элементов с помощью PageFactory.
      * @param webDriver Веб-драйвер
      */
     public BasePage(final WebDriver webDriver) {

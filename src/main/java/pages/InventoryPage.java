@@ -8,34 +8,34 @@ import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.FindBy;
 
 /**
- * Класс страницы каталога (инвентаря)
+ * Класс страницы каталога (инвентаря).
  */
 public class InventoryPage extends BasePage {
 
     /**
-     * Кнопка открытия меню (кэшированный)
+     * Кнопка открытия меню (кэшированный).
      */
     @CacheLookup
     @FindBy(css = "[id='react-burger-menu-btn']")
-    WebElement burgerMenuButton;
+    private WebElement burgerMenuButton;
 
     /**
-     * Ссылка для выхода из аккаунта (кэшированный)
+     * Ссылка для выхода из аккаунта (кэшированный).
      */
     @CacheLookup
     @FindBy(css = "[id='logout_sidebar_link']")
-    WebElement logoutSidebarLink;
+    private WebElement logoutSidebarLink;
 
     /**
      * Вызов конструктора базовой страницы.
      * @param driver Веб-драйвер
      */
-    public InventoryPage(WebDriver driver) {
+    public InventoryPage(final WebDriver driver) {
         super(driver);
     }
 
     /**
-     * Получить текст ссылки для выхода из аккаунта
+     * Получить текст ссылки для выхода из аккаунта.
      * @return Текст ссылки
      */
     @Step("Get logout text")
@@ -45,5 +45,4 @@ public class InventoryPage extends BasePage {
         Wait.waitUntilVisible(driver, logoutSidebarLink);
         return logoutSidebarLink.getText();
     }
-
 }

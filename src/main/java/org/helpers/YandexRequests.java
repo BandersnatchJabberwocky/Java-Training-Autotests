@@ -29,10 +29,10 @@ public class YandexRequests {
 
     /**
      * Подготовка спецификации запроса.
-     * @param authToken Oauth токен
+     * @param oauthToken Oauth токен
      * @param baseUrl базовый url WordPress
      */
-    public static void initRequestSpecification(final String authToken,
+    public static void initRequestSpecification(final String oauthToken,
                                                 final String baseUrl) {
 
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
@@ -42,7 +42,7 @@ public class YandexRequests {
                 .setBaseUri(baseUrl)
                 .setAccept(ContentType.JSON);
         requestSpecification = requestSpecBuilder.build();
-        YandexRequests.authToken = authToken;
+        YandexRequests.authToken = oauthToken;
     }
 
     /**
@@ -77,5 +77,4 @@ public class YandexRequests {
                         "description", instanceOf(String.class),
                         "message", instanceOf(String.class));
     }
-
 }
