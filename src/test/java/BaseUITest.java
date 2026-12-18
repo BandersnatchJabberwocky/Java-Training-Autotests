@@ -28,8 +28,8 @@ public class BaseUITest {
     @BeforeAll  // В junit нет прямого эквивалента @Before/AfterTest
     public static void init() {    // В junit нет интерфейса ITestContext
         FirefoxOptions ffOptions = new FirefoxOptions();
+        ffOptions.addArguments("--headless=new");    // Headless-режим
         driver = new FirefoxDriver(ffOptions);
-        driver.manage().window().maximize();
         driver.manage().timeouts()
                 .pageLoadTimeout(Duration.ofSeconds(10));
     }
