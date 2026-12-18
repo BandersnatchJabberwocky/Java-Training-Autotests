@@ -1,6 +1,6 @@
 target/
 src/test/resources/secrets.properties
-allure-results/
 Main.iml
+.allure
 ### IntelliJ IDEA ###
 .idea/
