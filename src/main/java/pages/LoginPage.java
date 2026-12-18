@@ -7,49 +7,51 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 /**
- * Класс страницы входа saucedemo.com
+ * Класс страницы входа saucedemo.com.
  */
 public class LoginPage extends BasePage {
 
     /**
-     * Поле ввода имени пользователя (xpath, точное совпадение)
+     * Поле ввода имени пользователя (xpath, точное совпадение).
      */
     @FindBy(xpath = "//*[@id='user-name']")
-    WebElement usernameInput;
+    private WebElement usernameInput;
 
     /**
-     * Поле ввода пароля (xpath, частичное совпадение)
+     * Поле ввода пароля (xpath, частичное совпадение).
      */
     @FindBy(xpath = "//*[contains(@type, 'password')]")
-    WebElement passwordInput;
+    private WebElement passwordInput;
 
     /**
-     * Кнопка входа (css, частичное совпадение)
+     * Кнопка входа (css, частичное совпадение).
      */
     @FindBy(css = "[type~='submit']")
-    WebElement loginButton;
+    private WebElement loginButton;
 
     /**
-     * Контейнер сообщения об ошибке (css, точное совпадение)
+     * Контейнер сообщения об ошибке (css, точное совпадение).
      */
     @FindBy(css = "[data-test='error']")
-    WebElement errorMessageContainer;
+    private WebElement errorMessageContainer;
 
     /**
      * Вызов конструктора базовой страницы.
+     *
      * @param driver Веб-драйвер
      */
-    public LoginPage(WebDriver driver) {
+    public LoginPage(final WebDriver driver) {
         super(driver);
     }
 
     /**
      * Ввести строку в поле ввода имени пользователя (императивный).
+     *
      * @param username Строка с именем пользователя
      * @return Текущая страница
      */
     @Step("Input username in form in form (imperative)")
-    public LoginPage inputUsername(String username) {
+    public LoginPage inputUsername(final String username) {
         Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);
         return this;
@@ -57,11 +59,12 @@ public class LoginPage extends BasePage {
 
     /**
      * Ввести строку в поле ввода пароля (императивный).
+     *
      * @param password Строка с паролем
      * @return Текущая страница
      */
     @Step("Input password in form (imperative)")
-    public LoginPage inputPassword(String password) {
+    public LoginPage inputPassword(final String password) {
         Wait.waitUntilVisible(driver, passwordInput);
         passwordInput.sendKeys(password);
         return this;
@@ -69,6 +72,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Нажать кнопку входа (императивный).
+     *
      * @return Страница каталога
      */
     @Step("Submit login button (imperative)")
@@ -80,12 +84,14 @@ public class LoginPage extends BasePage {
 
     /**
      * Произвести вход (декларативный).
+     *
      * @param username Имя пользователя
      * @param password Пароль
      * @return Страница каталога
      */
     @Step("Perform login (declarative)")
-    public InventoryPage performLogin(String username, String password) {
+    public InventoryPage performLogin(final String username,
+                                      final String password) {
         Wait.waitUntilVisible(driver, usernameInput);
         usernameInput.sendKeys(username);
         passwordInput.sendKeys(password);
@@ -94,7 +100,8 @@ public class LoginPage extends BasePage {
     }
 
     /**
-     * Получить сообщение об ошибке
+     * Получить сообщение об ошибке.
+     *
      * @return Сообщение об ошибке
      */
     @Step("Get error message")
