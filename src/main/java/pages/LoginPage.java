@@ -37,6 +37,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Вызов конструктора базовой страницы.
+     *
      * @param driver Веб-драйвер
      */
     public LoginPage(final WebDriver driver) {
@@ -45,6 +46,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Ввести строку в поле ввода имени пользователя (императивный).
+     *
      * @param username Строка с именем пользователя
      * @return Текущая страница
      */
@@ -57,6 +59,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Ввести строку в поле ввода пароля (императивный).
+     *
      * @param password Строка с паролем
      * @return Текущая страница
      */
@@ -69,6 +72,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Нажать кнопку входа (императивный).
+     *
      * @return Страница каталога
      */
     @Step("Submit login button (imperative)")
@@ -80,6 +84,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Произвести вход (декларативный).
+     *
      * @param username Имя пользователя
      * @param password Пароль
      * @return Страница каталога
@@ -96,6 +101,7 @@ public class LoginPage extends BasePage {
 
     /**
      * Получить сообщение об ошибке.
+     *
      * @return Сообщение об ошибке
      */
     @Step("Get error message")

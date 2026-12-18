@@ -14,6 +14,7 @@ public class BasePage {
 
     /**
      * Инициализация элементов с помощью PageFactory.
+     *
      * @param webDriver Веб-драйвер
      */
     public BasePage(final WebDriver webDriver) {

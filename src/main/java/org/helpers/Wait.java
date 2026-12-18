@@ -11,7 +11,8 @@ import java.time.Duration;
  * Класс явных ожиданий.
  */
 public final class Wait {
-    private Wait() { }
+    private Wait() {
+    }
 
     /**
      * Ожидание видимости веб-элемента (3 секунды).

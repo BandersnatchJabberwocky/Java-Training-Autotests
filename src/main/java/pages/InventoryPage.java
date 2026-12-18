@@ -28,6 +28,7 @@ public class InventoryPage extends BasePage {
 
     /**
      * Вызов конструктора базовой страницы.
+     *
      * @param driver Веб-драйвер
      */
     public InventoryPage(final WebDriver driver) {
@@ -36,6 +37,7 @@ public class InventoryPage extends BasePage {
 
     /**
      * Получить текст ссылки для выхода из аккаунта.
+     *
      * @return Текст ссылки
      */
     @Step("Get logout text")

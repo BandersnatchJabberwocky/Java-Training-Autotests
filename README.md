@@ -7,7 +7,7 @@
 * yd.login - Логин аккаунта Яндекс
 * yd.display.name - Отображаемое имя в аккаунте Яндекс
 
-### Стек:
+## Стек:
 * Java 17
 * Maven
 * Selenium WebDriver
@@ -16,7 +16,7 @@
 * Allure Report
 * Lombok
 
-### Ветки:
+## Ветки:
 * master - проект на основе JUnit 5
 * testng - проект на основе TestNG
 

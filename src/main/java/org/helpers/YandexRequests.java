@@ -15,22 +15,23 @@ import static org.hamcrest.core.IsEqual.equalTo;
  */
 public class YandexRequests {
 
-    private YandexRequests() { }
-
     /**
      * API для авторизации.
      */
     private static final String YD_AUTH = "v1/disk";
-
     /**
-     * Oauth токен для авторизации.
+     * OAuth токен для авторизации.
      */
     private static String authToken;
 
+    private YandexRequests() {
+    }
+
     /**
      * Подготовка спецификации запроса.
-     * @param oauthToken Oauth токен
-     * @param baseUrl базовый url WordPress
+     *
+     * @param oauthToken OAuth токен
+     * @param baseUrl    базовый url WordPress
      */
     public static void initRequestSpecification(final String oauthToken,
                                                 final String baseUrl) {
@@ -46,8 +47,9 @@ public class YandexRequests {
     }
 
     /**
-     * Авторизация с передачей Oauth токена.
-     * @param userLogin ожидаемый логин аккаунта Яндекса
+     * Авторизация с передачей OAuth токена.
+     *
+     * @param userLogin       ожидаемый логин аккаунта Яндекса
      * @param userDisplayName ожидаемое отображаемое имя аккаунта Яндекса
      */
     public static void authYD(final String userLogin,
@@ -64,7 +66,7 @@ public class YandexRequests {
     }
 
     /**
-     * Авторизация без передачи Oauth токена.
+     * Авторизация без передачи OAuth токена.
      */
     public static void authYD() {
         given()
